@@ -33,7 +33,7 @@ jobs:
               await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise(r => setTimeout(r, 120)); } window.scrollTo(0, 0); });
               await new Promise(r => setTimeout(r, 600));
               if (s.t) {
-                await page.evaluate((t) => { const els = [...document.querySelectorAll('h1,h2,h3')].filter(e => e.textContent.includes(t)); els.sort((a, b) => a.textContent.length - b.textContent.length); if (els[0]) window.scrollTo(0, els[0].getBoundingClientRect().top + window.scrollY - 90); }, s.t);
+                await page.evaluate((t) => { const els = [...document.querySelectorAll('h1,h2,h3,p,span,div')].filter(e => e.textContent.trim().includes(t) && e.textContent.trim().length < 90 && !e.closest('header,nav,footer')); els.sort((a, b) => a.textContent.trim().length - b.textContent.trim().length); if (els[0]) window.scrollTo(0, els[0].getBoundingClientRect().top + window.scrollY - 90); }, s.t);
                 await new Promise(r => setTimeout(r, 800));
               }
               fs.mkdirSync(path.dirname(s.f), { recursive: true });
