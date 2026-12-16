@@ -1,6 +1,6 @@
 document.addEventListener('alpine:init', () => {
   Alpine.data('bandaStore', () => ({
-    // Catalog & Reference Data
+    // البيانات
     categories: window.BANDA_DATA.categories,
     colors: window.BANDA_DATA.colors,
     sizes: window.BANDA_DATA.sizes,
@@ -21,7 +21,7 @@ document.addEventListener('alpine:init', () => {
       sort: 'featured'
     },
 
-    // Card active color state
+    // اللون المختار في الكارت
     cardColors: {},
 
     // Modals & Drawers
@@ -32,7 +32,7 @@ document.addEventListener('alpine:init', () => {
     confirmationOpen: false,
     trackingOpen: false,
 
-    // Active QuickView selection
+    // اختيار العرض السريع
     activeProduct: null,
     selectedColor: null,
     selectedSize: null,
@@ -56,7 +56,7 @@ document.addEventListener('alpine:init', () => {
     },
     checkoutError: '',
 
-    // Confirmation & Countdown
+    // التأكيد والعد التنازلي
     confirmedOrder: null,
     receiptPreviewUrl: null,
     receiptUploaded: false,
@@ -386,7 +386,7 @@ document.addEventListener('alpine:init', () => {
       this.saveCart();
     },
 
-    // Checkout & Atomic Stock Deduction Simulation
+    // تأكيد الطلب
     openCheckout() {
       if (this.cart.length === 0) {
         this.showToast('السلة فارغة — أضف قطعاً أولاً');
@@ -418,7 +418,7 @@ document.addEventListener('alpine:init', () => {
         return;
       }
 
-      // Check real-time stock before deducting
+      // نتأكد إن المقاس لسه متاح
       for (const item of this.cart) {
         const stock = this.getVariantStock(item.variantId);
         if (stock < item.qty) {
@@ -427,7 +427,7 @@ document.addEventListener('alpine:init', () => {
         }
       }
 
-      // Atomic stock deduction
+      // نخصم من المخزون
       for (const item of this.cart) {
         for (const p of this.products) {
           const v = p.variants.find((vr) => vr.id === item.variantId);
@@ -511,7 +511,7 @@ document.addEventListener('alpine:init', () => {
       if (!file) return;
       this.receiptPreviewUrl = URL.createObjectURL(file);
       this.receiptUploaded = true;
-      // Extend reservation from 2h to 12h once receipt is attached
+      // لو بعت الإيصال بنمد الحجز لـ 12 ساعة
       this.startReservationCountdown(43200);
       this.showToast('تم إرفاق الإيصال وتمديد حجز القطع إلى 12 ساعة للمراجعة');
     },
