@@ -414,7 +414,7 @@ document.addEventListener('alpine:init', () => {
         return;
       }
       if (city.length < 2 || address.length < 6) {
-        this.checkoutError = 'يرجى كتابة المدينة والعنوان بالتفصيل لتسهيل التوصيل.';
+        this.checkoutError = 'يرجى كتابة المدينة والعنوان بالتفصيل (بيانات تجريبية للعرض).';
         return;
       }
 
@@ -559,9 +559,9 @@ document.addEventListener('alpine:init', () => {
     statusLabel(status) {
       const labels = {
         new: 'طلب جديد — بانتظار التأكيد',
-        processing: 'جاري التجهيز والتغليف',
-        shipped: 'تم التسليم لشركة الشحن',
-        delivered: 'تم التوصيل بنجاح',
+        processing: 'تجهيز تجريبي (للعرض)',
+        shipped: 'شحن تجريبي (للعرض)',
+        delivered: 'تسليم تجريبي (للعرض)',
         cancelled: 'ملغي'
       };
       return labels[status] || status;
