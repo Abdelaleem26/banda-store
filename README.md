@@ -7,14 +7,17 @@ An Arabic RTL clothing-store site (demo): product showcase with categories and a
 **الموقع المباشر:** https://abdelaleem26.github.io/banda-store/
 
 ## التقنيات
+
 HTML وCSS وJavaScript — من غير أي أدوات بناء.
 
 ## التشغيل
+
 افتح `index.html` في المتصفح مباشرة.
 
 ---
 
 إعداد: عبدالعليم جمال — Junior Full-Stack Developer، المنصورة، مصر.
+
 GitHub: https://github.com/Abdelaleem26
 
 ## صور من الموقع
@@ -23,6 +26,6 @@ GitHub: https://github.com/Abdelaleem26
 |---|---|---|
 | ![الرئيسية](screenshots/1-home.png) | ![الأقسام](screenshots/2-categories.png) | ![وصل حديثًا](screenshots/3-new-arrivals.png) |
 
-| الكتالوج | الشحن المجاني | الجوال |
+| الكتالوج | الجوال | كتالوج الجوال |
 |---|---|---|
-| ![الكتالوج](screenshots/4-catalog.png) | ![الشحن المجاني](screenshots/5-shipping.png) | ![الجوال](screenshots/6-mobile.png) |
+| ![الكتالوج](screenshots/4-catalog.png) | ![الجوال](screenshots/5-mobile.png) | ![كتالوج الجوال](screenshots/6-mobile-catalog.png) |
