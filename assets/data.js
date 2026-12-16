@@ -244,8 +244,8 @@ window.BANDA_DATA = {
   sampleOrders: [
     {
       orderNumber: 'BND-202611-0148',
-      phone: '01012345678',
-      customerName: 'كريم محمود',
+      phone: '01xxxxxxxxx', // رقم تجريبي للعرض، مش رقم حقيقي
+      customerName: 'عميل تجريبي',
       status: 'processing', // new | processing | shipped | delivered | cancelled
       paymentMethod: 'cod',
       paymentStatus: 'pending',
